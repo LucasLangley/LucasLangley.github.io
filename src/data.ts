@@ -109,7 +109,5 @@ export const LINKS: ContactLink[] = [
   { label: 'E-MAIL', handle: 'lucas.assistente@mail.grokbot.com', href: 'mailto:lucas.assistente@mail.grokbot.com', icon: 'mail', copy: true },
   { label: 'LINKEDIN', handle: 'Lucas Boroto', href: 'https://www.linkedin.com/in/lucas-boroto/', icon: 'linkedin' },
   { label: 'GITHUB', handle: 'LucasLangley', href: 'https://github.com/LucasLangley', icon: 'github' },
-  { label: 'X', handle: '@Borotos00', href: 'https://x.com/Borotos00', icon: 'x' },
-  { label: 'INSTAGRAM', handle: '@lucas_boroto04', href: 'https://instagram.com/lucas_boroto04/', icon: 'instagram' },
   { label: 'CASAMY', handle: 'casamy.com.br', href: 'https://casamy.com.br', icon: 'casamy' },
 ]
