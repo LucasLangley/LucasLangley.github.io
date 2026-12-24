@@ -43,7 +43,7 @@ function media(id: ProjectId, lang: Lang): string {
             <span class="sheet__year sheet__year--before" aria-hidden="true">${c.sheet.before}</span>
             <span class="sheet__year sheet__year--after" aria-hidden="true">${c.sheet.after}</span>
           </div>
-          <label class="sheet__control"><span>${esc(c.sheet.label)}</span><input type="range" min="0" max="100" value="46"></label>
+          <label class="sheet__control"><span>${esc(c.sheet.label)}</span><input type="range" min="0" max="100" value="68"></label>
         </div>`
     case 'conty':
       return `<ul class="repos">${c.repos

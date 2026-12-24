@@ -351,7 +351,7 @@ function lower(sheet: HTMLElement) {
     const t = part(now, start, start + 1100)
     // Se a pessoa já mexeu na folha, ela manda.
     if (!sheet.isConnected || Math.abs(value - last) > 1) return
-    last = Math.round(100 - 54 * (1 - (1 - t) ** 4))
+    last = Math.round(100 - 32 * (1 - (1 - t) ** 4))
     raise(sheet, last)
     if (t < 1) requestAnimationFrame(step)
   }

@@ -131,7 +131,8 @@ figure, .shot, .sheet, .screens, .repos, .pair, .facts { margin-top: 28px; }
 .screens img { width: 100%; border-radius: clamp(14px, 1.7vw, 28px); border: clamp(3px, 0.35vw, 6px) solid var(--tinta); }
 .screens img:nth-child(even) { transform: translateY(7%); }
 
-.sheet { --y: 46%; }
+/* 68%: o corte passa logo acima do chapéu, e o homem aparece inteiro */
+.sheet { --y: 68%; }
 .sheet__view { position: relative; overflow: hidden; border-radius: var(--canto); background: #000; cursor: ns-resize; touch-action: none; user-select: none; }
 .sheet__view img { width: 100%; pointer-events: none; }
 .sheet__paper { position: absolute; inset: 0; clip-path: inset(calc(100% - var(--y)) 0 0 0); }
