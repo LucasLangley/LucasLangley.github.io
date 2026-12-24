@@ -1,12 +1,29 @@
-# Lucas Boroto · Portfólio RPG
+# Lucas Boroto · Portfólio
 
-Meu portfólio em forma de menu de JRPG, em pixel art e 8 bits. Feito do zero com TypeScript, canvas e CSS, sem framework.
+Meu portfólio é um quarto em 3D: cada objeto abre um projeto. Feito com TypeScript e three.js, sem framework. O portfólio anterior, um menu de JRPG em pixel art, continua jogável dentro dele.
 
-**Jogue em https://lucaslangley.github.io**
+**https://lucaslangley.github.io** · **[o JRPG](https://lucaslangley.github.io/rpg/)**
 
-![Prévia](public/og.png)
+![O quarto](public/og.png)
 
-## Como jogar
+## O quarto
+
+- **Tudo é geometria montada em código** ([`src/room.ts`](src/room.ts)). As únicas imagens são a tela do Casamy, a do JRPG e os sprites do Caridle, que viram carrinhos de voxel: cada pixel é um cubo.
+- **O corredor do Retrato Falado é desenhado a lápis**: cada aresta é refeita com dois traços tortos. Ele só anda enquanto você olha.
+- **A Lili e o Todinho**, meus gatos de verdade, respondem a carinho. A luminária acende e apaga. Arrastar gira o quarto.
+- **Quem está com pressa** tem a lista de projetos logo abaixo, em HTML pronto no build: aparece sem JavaScript e sem WebGL.
+- Cada lugar tem endereço próprio (`/casamy`, `/retrato-falado`…), com título e descrição para o link.
+- Respeita `prefers-reduced-motion` e funciona com teclado e toque.
+
+## Mudar o conteúdo
+
+Os textos em português e inglês ficam em [`src/content.ts`](src/content.ts); o TypeScript avisa se faltar algo numa das línguas. O HTML dos painéis e da lista sai de [`src/html.ts`](src/html.ts). As imagens ficam em `public/img/`.
+
+A imagem de prévia (`public/og.png`) é uma foto do quarto em 1200 × 630.
+
+## O JRPG (`/rpg`)
+
+### Como jogar
 
 | Ação | Teclado | Mouse / toque |
 |---|---|---|
@@ -19,22 +36,18 @@ Cada seção aberta vale uma ★. Junte as 5.
 
 E há 8 segredos escondidos, com pistas diferentes no computador e no celular (lá, o que pede teclado vira gesto). A tela **SEGREDOS** mostra quantos você já achou.
 
-## O que tem aqui
+### O que tem nele
 
 - **A Lili e o Todinho**, meus gatos de verdade (tricolor e frajola), acompanham o personagem: piscam, mexem a cauda, miam com carinho e cochilam junto.
-- **Sprites desenhados como texto** em [`src/sprites.ts`](src/sprites.ts): cada caractere é um pixel.
-- **Cenário em canvas** de baixa resolução ([`src/scene.ts`](src/scene.ts)): céu pontilhado, lua, estrelas, cidade com janelas que acendem, estrelas cadentes e fogos. A cidade muda a cada visita.
-- **Sons e música 8-bit gerados no navegador** com WebAudio ([`src/audio.ts`](src/audio.ts)), sem nenhum arquivo de áudio.
+- **Sprites desenhados como texto** em [`src/rpg/sprites.ts`](src/rpg/sprites.ts): cada caractere é um pixel.
+- **Cenário em canvas** de baixa resolução ([`src/rpg/scene.ts`](src/rpg/scene.ts)): céu pontilhado, lua, estrelas, cidade com janelas que acendem, estrelas cadentes e fogos. A cidade muda a cada visita.
+- **Sons e música 8-bit gerados no navegador** com WebAudio ([`src/rpg/audio.ts`](src/rpg/audio.ts)), sem nenhum arquivo de áudio.
 - **Transição em blocos**, caixa de diálogo letra por letra e conquistas.
-- **Acentos desenhados em pixel** ([`src/accents.ts`](src/accents.ts)): a Press Start 2P encolhe maiúscula acentuada; aqui a letra fica cheia e o acento vai por cima.
-- **Endereços limpos** (`/status`, `/quests`…): dá para mandar o link de uma seção direto. O build gera uma página por tela, que o GitHub Pages serve sem `.html`; links antigos com `#/` continuam valendo.
+- **Acentos desenhados em pixel** ([`src/rpg/accents.ts`](src/rpg/accents.ts)): a Press Start 2P encolhe maiúscula acentuada; aqui a letra fica cheia e o acento vai por cima.
+- **Endereços limpos** (`/rpg/status`, `/rpg/quests`…): dá para mandar o link de uma seção direto. O build gera uma página por tela, que o GitHub Pages serve sem `.html`; os endereços antigos (`/status`, `/#/status`) levam para lá.
 - Respeita `prefers-reduced-motion` e funciona com leitor de tela, teclado, mouse e toque.
 
-## Mudar o conteúdo
-
-O site é bilíngue (português e inglês, com bandeiras na tela inicial e opção em OPÇÕES). O texto de cada idioma fica em [`src/i18n/pt.ts`](src/i18n/pt.ts) e [`src/i18n/en.ts`](src/i18n/en.ts), com a mesma estrutura: o TypeScript avisa se faltar alguma chave numa das línguas. Links de contato ficam em [`src/data.ts`](src/data.ts). O layout não precisa ser tocado.
-
-Se entrar texto com caracteres novos (principalmente japonês), rode `npm run fonts` para incluir os blocos de fonte que faltarem. O `npm run build` já faz isso.
+Os textos dele ficam em [`src/rpg/i18n/pt.ts`](src/rpg/i18n/pt.ts) e [`src/rpg/i18n/en.ts`](src/rpg/i18n/en.ts). Se entrar texto com caracteres novos (principalmente japonês), o `npm run build` inclui os blocos de fonte que faltarem.
 
 ## Scripts
 
@@ -43,7 +56,7 @@ npm install
 npm run dev       # servidor local
 npm run build     # fontes + checagem de tipos + build em dist/
 npm run sprites   # gera .sprite-preview/sheet.png para conferir os sprites
-npm run og        # gera public/og.png (prévia de link) e public/favicon.svg
+npm run og        # gera public/rpg/og.png (prévia do JRPG) e public/rpg/favicon.svg
 ```
 
 ## Publicar no GitHub Pages
@@ -55,5 +68,6 @@ O workflow em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) pub
 
 ## Créditos
 
-- Fontes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) e [DotGothic16](https://fonts.google.com/specimen/DotGothic16), sob a SIL Open Font License (licenças em `src/fonts/`).
-- Personagem, ícones, cenário, sons e música: originais, feitos para este projeto.
+- Fontes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) e [DotGothic16](https://fonts.google.com/specimen/DotGothic16), sob a SIL Open Font License (licenças em `src/rpg/fonts/`), e [Gabarito](https://fonts.google.com/specimen/Gabarito), também OFL.
+- Quarto, personagem, ícones, cenário, sons e música: originais, feitos para este projeto.
+- 3D com [three.js](https://threejs.org) (MIT).

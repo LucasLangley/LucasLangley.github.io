@@ -1,11 +1,11 @@
-// Gera src/fonts.css só com os blocos de fonte que o site usa.
+// Gera src/rpg/fonts.css só com os blocos de fonte que o site usa.
 // O pacote da DotGothic16 tem mais de 100 blocos de japonês; o portfólio usa poucas palavras.
 // Rode de novo (npm run fonts) sempre que entrar texto com caracteres novos.
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const FONTS = ['dotgothic16', 'press-start-2p']
-const OUT_DIR = 'src/fonts'
+const OUT_DIR = 'src/rpg/fonts'
 
 function sources(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -13,7 +13,7 @@ function sources(dir: string): string[] {
   )
 }
 
-const text = [...sources('src'), 'index.html'].map((f) => readFileSync(f, 'utf8')).join('')
+const text = [...sources('src/rpg'), 'rpg/index.html'].map((f) => readFileSync(f, 'utf8')).join('')
 const used = new Set<number>()
 for (const ch of text) used.add(ch.codePointAt(0)!)
 for (let c = 0x20; c < 0x7f; c++) used.add(c)
@@ -51,5 +51,5 @@ for (const font of FONTS) {
   }
 }
 
-writeFileSync('src/fonts.css', css)
+writeFileSync('src/rpg/fonts.css', css)
 console.log(`fonts.css: ${kept} de ${total} blocos`)

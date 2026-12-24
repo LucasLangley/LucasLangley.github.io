@@ -1,7 +1,7 @@
-// Gera public/og.png (1200x630, prévia de link no LinkedIn/X) e public/favicon.svg a partir dos mesmos sprites do site.
+// Gera public/rpg/og.png (1200x630, prévia de link no LinkedIn/X) e public/rpg/favicon.svg a partir dos mesmos sprites do site.
 // Tudo é desenhado numa grade de 200x105 "pixels" e ampliado 6x.
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { HERO, LILI, PALETTE, PORTRAIT, TODINHO, hexToRGB, type Sprite } from '../src/sprites.ts'
+import { HERO, LILI, PALETTE, PORTRAIT, TODINHO, hexToRGB, type Sprite } from '../src/rpg/sprites.ts'
 import { encodePNG } from './png.ts'
 
 const W = 200
@@ -132,7 +132,7 @@ for (let y = 0; y < H * SCALE; y++)
   }
 
 mkdirSync('public', { recursive: true })
-writeFileSync('public/og.png', encodePNG(W * SCALE, H * SCALE, out))
+writeFileSync('public/rpg/og.png', encodePNG(W * SCALE, H * SCALE, out))
 
 // Favicon: o rosto do personagem em SVG
 const rects: string[] = []
@@ -142,7 +142,7 @@ PORTRAIT.forEach((row, y) =>
   }),
 )
 writeFileSync(
-  'public/favicon.svg',
+  'public/rpg/favicon.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">${rects.join('')}</svg>\n`,
 )
-console.log('ok: public/og.png e public/favicon.svg')
+console.log('ok: public/rpg/og.png e public/rpg/favicon.svg')

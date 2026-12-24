@@ -1,7 +1,7 @@
 // Gera uma folha de prévia dos sprites em .sprite-preview/sheet.png e avisa linhas com largura errada.
 // Com nomes (npm run sprites -- casamy linkedin), mostra só esses, maiores.
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { CATS, HERO, HERO_BLINK, HERO_HAPPY, ICONS, LILI, NIA, NIA_HAPPY, NIA_KEY, PORTRAIT, RABBIT, TODINHO, spriteToRGBA, type Sprite } from '../src/sprites.ts'
+import { CATS, HERO, HERO_BLINK, HERO_HAPPY, ICONS, LILI, NIA, NIA_HAPPY, NIA_KEY, PORTRAIT, RABBIT, TODINHO, spriteToRGBA, type Sprite } from '../src/rpg/sprites.ts'
 import { encodePNG } from './png.ts'
 
 const only = process.argv.slice(2)
