@@ -1,27 +1,26 @@
 # Lucas Boroto · Portfólio
 
-Meu portfólio é um quarto em 3D: cada objeto abre um projeto. Feito com TypeScript e three.js, sem framework. O portfólio anterior, um menu de JRPG em pixel art, continua jogável dentro dele.
+Meu portfólio é uma mesa de trabalho em 3D: cada objeto abre um projeto. Feito com TypeScript e three.js, sem framework. A versão anterior, um menu de RPG em pixel art, continua disponível dentro dele.
 
-**https://lucaslangley.github.io** · **[o JRPG](https://lucaslangley.github.io/rpg/)**
+**https://lucaslangley.github.io** · **[versão anterior](https://lucaslangley.github.io/rpg/)**
 
-![O quarto](public/og.png)
+![A mesa de trabalho](public/og.png)
 
-## O quarto
+## A cena
 
-- **Tudo é geometria montada em código** ([`src/room.ts`](src/room.ts)). As únicas imagens são a tela do Casamy, a do JRPG e os sprites do Caridle, que viram carrinhos de voxel: cada pixel é um cubo.
-- **O corredor do Retrato Falado é desenhado a lápis**: cada aresta é refeita com dois traços tortos. Ele só anda enquanto você olha.
-- **A Lili e o Todinho**, meus gatos de verdade, respondem a carinho. A luminária acende e apaga. Arrastar gira o quarto.
-- **Quem está com pressa** tem a lista de projetos logo abaixo, em HTML pronto no build: aparece sem JavaScript e sem WebGL.
-- Cada lugar tem endereço próprio (`/casamy`, `/retrato-falado`…), com título e descrição para o link.
+- **A geometria é montada em código** ([`src/room.ts`](src/room.ts)). O que aparece nas telas e no quadro são imagens reais dos projetos.
+- **A luz** vem de uma janela projetada e de um conjunto de luzes fracas, que deixam a sombra macia. A cena é parada e só redesenha quando a câmera se move.
+- **A lista de projetos** fica logo abaixo, em HTML gerado no build: aparece sem JavaScript e sem WebGL.
+- Cada projeto tem endereço próprio (`/casamy`, `/retrato-falado`…), com título e descrição para o link.
 - Respeita `prefers-reduced-motion` e funciona com teclado e toque.
 
 ## Mudar o conteúdo
 
 Os textos em português e inglês ficam em [`src/content.ts`](src/content.ts); o TypeScript avisa se faltar algo numa das línguas. O HTML dos painéis e da lista sai de [`src/html.ts`](src/html.ts). As imagens ficam em `public/img/`.
 
-A imagem de prévia (`public/og.png`) é uma foto do quarto em 1200 × 630.
+A imagem de prévia (`public/og.png`) é uma captura da cena em 1200 × 630.
 
-## O JRPG (`/rpg`)
+## Versão anterior (`/rpg`)
 
 ### Como jogar
 
@@ -68,6 +67,6 @@ O workflow em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) pub
 
 ## Créditos
 
-- Fontes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) e [DotGothic16](https://fonts.google.com/specimen/DotGothic16), sob a SIL Open Font License (licenças em `src/rpg/fonts/`), e [Gabarito](https://fonts.google.com/specimen/Gabarito), também OFL.
-- Quarto, personagem, ícones, cenário, sons e música: originais, feitos para este projeto.
+- Fontes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) e [DotGothic16](https://fonts.google.com/specimen/DotGothic16), sob a SIL Open Font License (licenças em `src/rpg/fonts/`), e [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), também OFL.
+- Cena, personagem, ícones, cenário, sons e música: originais, feitos para este projeto.
 - 3D com [three.js](https://threejs.org) (MIT).

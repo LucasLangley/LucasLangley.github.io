@@ -1,4 +1,4 @@
-import '@fontsource-variable/gabarito/wght.css'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
 import { CONTENT, EMAIL, PLACE_IDS, SLUGS, type Lang, type PlaceId } from './content.ts'
 import { about, contact, pageMeta, panel, projectList } from './html.ts'
 import type { createRoom } from './room.ts'
@@ -8,7 +8,6 @@ const LANG_KEY = 'lucas-boroto:idioma'
 
 const room3d = $('#quarto')
 const tags = $('#tags')
-const speech = $('#fala')
 const aside = $('#painel')
 const asideBody = $('#painel-corpo')
 const narrow = matchMedia('(max-width: 859px)')
@@ -32,7 +31,6 @@ function readLang(): Lang {
 
 function text(path: string): string {
   const c = CONTENT[lang]
-  if (path === 'intro') return matchMedia('(hover: none)').matches ? c.introTouch : c.intro
   return path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], c) as string
 }
 
@@ -175,15 +173,6 @@ renderTitle()
 const highlight = (id: PlaceId | null) => {
   for (const tag of tags.children) tag.classList.toggle('is-hot', (tag as HTMLElement).dataset.open === id)
 }
-for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']]) {
-  tags.addEventListener(on, (e) => {
-    const id = (e.target as Element).closest<HTMLElement>('[data-open]')?.dataset.open as PlaceId | undefined
-    if (id) room?.highlight(id)
-  })
-  tags.addEventListener(off, () => room?.highlight(null))
-}
-
-let quiet = 0
 async function startRoom() {
   try {
     const { createRoom } = await import('./room.ts')
@@ -192,13 +181,6 @@ async function startRoom() {
       {
         pick: go,
         hover: highlight,
-        pet(cat, at) {
-          speech.textContent = CONTENT[lang].ui.cats[cat === 'lili' ? 0 : 1]
-          speech.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`
-          speech.classList.add('is-on')
-          clearTimeout(quiet)
-          quiet = window.setTimeout(() => speech.classList.remove('is-on'), 1600)
-        },
         frame(anchors) {
           if (narrow.matches || open) return
           for (const tag of tags.children as unknown as Iterable<HTMLElement>) {
@@ -213,7 +195,7 @@ async function startRoom() {
     room3d.classList.add('is-ready')
   } catch (error) {
     // Sem WebGL, a lista de projetos logo abaixo continua completa.
-    console.warn('O quarto 3D não abriu neste aparelho:', error)
+    console.warn('A cena 3D não abriu neste aparelho:', error)
     room3d.classList.add('no-3d')
   }
 }

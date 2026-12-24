@@ -8,8 +8,8 @@ const link = (l: { label: string; href: string }) =>
 const img = (src: string, alt: string, w: number, h: number, cls = '') =>
   `<img src="/img/${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${cls && ` class="${cls}"`}>`
 
-/** Cores das sete pastas dos desafios: as mesmas da estante do quarto. */
-export const FOLDERS = ['#f6b093', '#f3b431', '#c5d39a', '#a5dcd0', '#b3c8ec', '#ddc2e6', '#e2694a']
+/** As mesmas cores das sete pastas em cima da mesa. */
+const FOLDERS = ['#2e3a40', '#39454a', '#2e3a40', '#46423c', '#2e3a40', '#39454a', '#46423c']
 
 function thumb(id: ProjectId, lang: Lang): string {
   switch (id) {
@@ -34,8 +34,7 @@ function media(id: ProjectId, lang: Lang): string {
         .map((n) => img(`casamy-${n}-${lang}.webp`, c.alt[n], 640, 1385))
         .join('')}</div>`
     case 'caridle':
-      return `<figure>${img('caridle-pista.webp', c.alt.pista, 1084, 671, 'pixel')}</figure>
-        <div class="cars" tabindex="0" role="img" aria-label="${esc(c.alt.carros)}">${Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`
+      return `<figure>${img('caridle-pista.webp', c.alt.pista, 1084, 671, 'pixel')}</figure>`
     case 'retrato':
       return `<div class="sheet" data-sheet>
           <div class="sheet__view">
@@ -49,7 +48,7 @@ function media(id: ProjectId, lang: Lang): string {
     case 'conty':
       return `<ul class="repos">${c.repos
         .map(
-          (r, i) => `<li style="--c:${FOLDERS[i]}"><a href="${repoUrl(r.slug)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)}</b><span>${esc(r.text)}</span></a></li>`,
+          (r) => `<li><a href="${repoUrl(r.slug)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)}</b><span>${esc(r.text)}</span></a></li>`,
         )
         .join('')}</ul>`
     case 'rpg':
@@ -113,7 +112,7 @@ export function projectList(lang: Lang): string {
   }).join('')}</ul>`
 }
 
-/** O painel de um lugar do quarto, com o link para o próximo projeto. */
+/** O painel de um lugar do site, com o link para o próximo projeto. */
 export function panel(id: PlaceId, lang: Lang): string {
   if (id === 'sobre') return about(lang)
   if (id === 'contato') return contact(lang)
