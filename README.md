@@ -1,22 +1,34 @@
 # Lucas Boroto · Portfólio
 
-Meu portfólio é uma mesa de trabalho em 3D: cada objeto abre um projeto. Feito com TypeScript e three.js, sem framework. A versão anterior, um menu de RPG em pixel art, continua disponível dentro dele.
+Meu portfólio é um filme que anda com a rolagem: a câmera percorre uma bancada comprida, do começo da manhã até a noite, e em cada parada o objeto de um projeto faz a sua parte. Modelado no Blender, desenhado no navegador com TypeScript e three.js, sem framework. A versão anterior, um menu de RPG em pixel art, continua disponível dentro dele.
 
 **https://lucaslangley.github.io** · **[versão anterior](https://lucaslangley.github.io/rpg/)**
 
-![A mesa de trabalho](public/og.png)
+![A bancada](public/og.png)
 
 ## A cena
 
-- **A geometria é montada em código** ([`src/room.ts`](src/room.ts)). O que aparece nas telas e no quadro são imagens reais dos projetos.
-- **A luz** vem de uma janela projetada e de um conjunto de luzes fracas, que deixam a sombra macia. A cena é parada e só redesenha quando a câmera se move.
-- **A lista de projetos** fica logo abaixo, em HTML gerado no build: aparece sem JavaScript e sem WebGL.
-- Cada projeto tem endereço próprio (`/casamy`, `/retrato-falado`…), com título e descrição para o link.
-- Respeita `prefers-reduced-motion` e funciona com teclado e toque.
+- **Malha e luz saem do Blender** ([`scripts/bancada.py`](scripts/bancada.py)). O Cycles grava seis luzes separadas, em cinza: céu, sol da manhã, sol da tarde, luz do quadro, luminária e telas. O navegador soma as seis com a cor e a força de cada hora do dia, então a manhã vira noite sem baixar outra imagem.
+- **A rolagem é o tempo** ([`src/stage.ts`](src/stage.ts)). Câmera, luz e objetos são função de um número só: o filme anda e volta igual.
+- **Abrir um projeto** leva a tela do objeto até o lugar dela na página; fechar devolve.
+- O que aparece nas telas e no quadro são imagens reais dos projetos.
+- **Os textos são HTML** gerado no build: aparecem sem JavaScript e sem WebGL. Cada projeto tem endereço próprio (`/casamy`, `/retrato-falado`…), com título e descrição para o link.
+- Respeita `prefers-reduced-motion` (cada cena aparece pronta, sem viagem de câmera) e funciona com teclado e toque.
+
+### Refazer a cena
+
+Com o Blender 4.5, na raiz do projeto:
+
+```bash
+blender -b -P scripts/bancada.py -- --previa casamy,conty              # imagens de conferência em rascunhos/
+blender -b -P scripts/bancada.py -- --gravar --so-malha                # só a malha
+blender -b -P scripts/bancada.py -- --gravar --lado 2048 --amostras 56 # malha e luz, uns 20 minutos
+blender -b -P scripts/planta.py                                        # a folhagem que passa na frente da câmera
+```
 
 ## Mudar o conteúdo
 
-Os textos em português e inglês ficam em [`src/content.ts`](src/content.ts); o TypeScript avisa se faltar algo numa das línguas. O HTML dos painéis e da lista sai de [`src/html.ts`](src/html.ts). As imagens ficam em `public/img/`.
+Os textos em português e inglês ficam em [`src/content.ts`](src/content.ts); o TypeScript avisa se faltar algo numa das línguas. O HTML das cenas, das páginas e da lista sai de [`src/html.ts`](src/html.ts). As imagens ficam em `public/img/`.
 
 A imagem de prévia (`public/og.png`) é uma captura da cena em 1200 × 630.
 
@@ -69,4 +81,4 @@ O workflow em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) pub
 
 - Fontes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) e [DotGothic16](https://fonts.google.com/specimen/DotGothic16), sob a SIL Open Font License (licenças em `src/rpg/fonts/`), e [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), também OFL.
 - Cena, personagem, ícones, cenário, sons e música: originais, feitos para este projeto.
-- 3D com [three.js](https://threejs.org) (MIT).
+- 3D com [Blender](https://www.blender.org) e [three.js](https://threejs.org) (MIT).

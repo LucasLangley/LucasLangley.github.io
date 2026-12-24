@@ -49,7 +49,7 @@ export type Content = {
   sheet: { label: string; before: string; after: string }
   about: { title: string; body: string[]; usesTitle: string; uses: [string, string][]; pathTitle: string; path: [string, string, string][] }
   contact: { title: string; body: string; copy: string; copied: string }
-  ui: { close: string; next: string; room: string; footer: string }
+  ui: { close: string; next: string; open: string; index: string; footer: string }
 }
 
 const REPO = `${GITHUB}/conty-challenge-`
@@ -192,7 +192,7 @@ const pt: Content = {
       ['Node.js', 'Servidor do Caridle, desafios Conty'],
       ['API do Claude', 'Nia, a assistente do Casamy'],
       ['Unreal e C++', 'Retrato Falado'],
-      ['three.js', 'A cena 3D deste site'],
+      ['Blender e three.js', 'A cena 3D deste site'],
     ],
     pathTitle: 'Experiência e formação',
     path: [
@@ -212,7 +212,8 @@ const pt: Content = {
   ui: {
     close: 'Fechar',
     next: 'Próximo',
-    room: 'Mesa de trabalho em 3D com objetos que abrem os projetos',
+    open: 'Ver projeto',
+    index: 'Cenas',
     footer: 'Lucas Boroto, Taubaté, SP',
   },
 }
@@ -354,7 +355,7 @@ const en: Content = {
       ['Node.js', 'Caridle server, Conty challenges'],
       ['Claude API', 'Nia, the assistant in Casamy'],
       ['Unreal and C++', 'Retrato Falado'],
-      ['three.js', 'The 3D scene on this site'],
+      ['Blender and three.js', 'The 3D scene on this site'],
     ],
     pathTitle: 'Experience and education',
     path: [
@@ -374,7 +375,8 @@ const en: Content = {
   ui: {
     close: 'Close',
     next: 'Next',
-    room: '3D work desk with objects that open the projects',
+    open: 'View project',
+    index: 'Scenes',
     footer: 'Lucas Boroto, Taubaté, Brazil',
   },
 }

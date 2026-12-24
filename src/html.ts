@@ -8,8 +8,8 @@ const link = (l: { label: string; href: string }) =>
 const img = (src: string, alt: string, w: number, h: number, cls = '') =>
   `<img src="/img/${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${cls && ` class="${cls}"`}>`
 
-/** As mesmas cores das sete pastas em cima da mesa. */
-const FOLDERS = ['#2e3a40', '#39454a', '#2e3a40', '#46423c', '#2e3a40', '#39454a', '#46423c']
+/** As mesmas cores das sete pastas em cima da bancada. */
+const FOLDERS = ['#2c3a43', '#46545a', '#2c3a43', '#6b5d4c', '#2c3a43', '#46545a', '#6b5d4c']
 
 function thumb(id: ProjectId, lang: Lang): string {
   switch (id) {
@@ -34,7 +34,7 @@ function media(id: ProjectId, lang: Lang): string {
         .map((n) => img(`casamy-${n}-${lang}.webp`, c.alt[n], 640, 1385))
         .join('')}</div>`
     case 'caridle':
-      return `<figure>${img('caridle-pista.webp', c.alt.pista, 1084, 671, 'pixel')}</figure>`
+      return `<figure><video class="pixel" src="/cena/corrida.mp4" poster="/img/caridle-pista.webp" width="768" height="480" muted loop playsinline preload="metadata" aria-label="${esc(c.alt.pista)}"></video></figure>`
     case 'retrato':
       return `<div class="sheet" data-sheet>
           <div class="sheet__view">
@@ -52,7 +52,7 @@ function media(id: ProjectId, lang: Lang): string {
         )
         .join('')}</ul>`
     case 'rpg':
-      return `<a class="shot" href="/rpg/"><img src="/rpg/og.png" alt="${esc(c.alt.rpg)}" width="1200" height="630" class="pixel"></a>`
+      return `<a class="shot" href="/rpg/"><img src="/cena/rpg-menu.webp" alt="${esc(c.alt.rpg)}" width="900" height="606" class="pixel"></a>`
   }
 }
 
@@ -61,21 +61,34 @@ const facts = (list: [string, string][]) =>
 
 function project(id: ProjectId, lang: Lang): string {
   const p = CONTENT[lang].projects[id]
-  const first = id === 'retrato' || id === 'casamy' || id === 'caridle' || id === 'rpg'
   const links = p.links.length ? `<p class="links">${p.links.map(link).join('')}</p>` : ''
   const extra =
     id === 'retrato'
       ? `<div class="pair">${img('retrato-ficha.webp', CONTENT[lang].alt.ficha, 1600, 900)}${img('retrato-rua.webp', CONTENT[lang].alt.rua, 1600, 900)}</div>`
       : ''
-  return `<h2 tabindex="-1">${esc(p.name)}</h2>
-    <p class="lead">${esc(p.line)}</p>
-    <p class="state">${esc(p.state)}</p>
-    ${links}
-    ${first ? media(id, lang) : ''}
-    <div class="text">${paras(p.body)}</div>
-    ${first ? '' : media(id, lang)}
-    ${extra}
-    ${facts(p.facts)}`
+  return `<header class="page__head">
+      <div class="page__title"><h2 tabindex="-1">${esc(p.name)}</h2><p class="lead">${esc(p.line)}</p><p class="state">${esc(p.state)}</p>${links}</div>
+      <div class="page__media">${media(id, lang)}</div>
+    </header>
+    <div class="page__body"><div class="text text--big">${paras(p.body)}</div>${facts(p.facts)}${extra}</div>`
+}
+
+/** Os textos que acompanham o filme, um por cena, na ordem em que se lê. */
+export function scenes(lang: Lang): string {
+  const c = CONTENT[lang]
+  const projects = PROJECT_IDS.map((id) => {
+    const p = c.projects[id]
+    return `<article class="say" data-say="${id}"><div class="say__img list__img--${id}">${thumb(id, lang)}</div>
+      <h2>${esc(p.name)}</h2><p>${esc(p.line)}</p><p class="state">${esc(p.state)}</p>
+      <a class="button" href="/${SLUGS[id]}" data-open="${id}">${esc(c.ui.open)}<span class="sr">: ${esc(p.name)}</span></a></article>`
+  }).join('')
+  return `<div class="say" data-say="abertura"><h1>${esc(c.hello)}</h1><p>${esc(c.intro)}</p></div>${projects}
+    <div class="say" data-say="contato">${contact(lang)}</div>`
+}
+
+export function sceneIndex(lang: Lang): string {
+  const c = CONTENT[lang]
+  return PROJECT_IDS.map((id) => `<a href="#cena-${id}" data-go="${id}">${esc(c.tags[id])}</a>`).join('')
 }
 
 export function about(lang: Lang): string {
@@ -112,13 +125,13 @@ export function projectList(lang: Lang): string {
   }).join('')}</ul>`
 }
 
-/** O painel de um lugar do site, com o link para o próximo projeto. */
+/** A página de um lugar do site, com a passagem para o próximo projeto. */
 export function panel(id: PlaceId, lang: Lang): string {
-  if (id === 'sobre') return about(lang)
-  if (id === 'contato') return contact(lang)
+  if (id === 'sobre') return `<div class="page__solo">${about(lang)}</div>`
+  if (id === 'contato') return `<div class="page__solo">${contact(lang)}</div>`
   const c = CONTENT[lang]
   const next = PROJECT_IDS[(PROJECT_IDS.indexOf(id) + 1) % PROJECT_IDS.length]
-  return `${project(id, lang)}<p class="next"><a href="/${SLUGS[next]}" data-open="${next}">${esc(c.ui.next)}: <b>${esc(c.projects[next].name)}</b></a></p>`
+  return `${project(id, lang)}<a class="next" href="/${SLUGS[next]}" data-open="${next}" data-place="${next}"><span>${esc(c.ui.next)}</span><b>${esc(c.projects[next].name)}</b></a>`
 }
 
 export function pageMeta(id: PlaceId, lang: Lang): { title: string; description: string } {

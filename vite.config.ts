@@ -2,7 +2,7 @@ import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { PLACE_IDS, SLUGS } from './src/content.ts'
-import { about, contact, pageMeta, projectList } from './src/html.ts'
+import { about, pageMeta, projectList, sceneIndex, scenes } from './src/html.ts'
 
 // LinkedIn e X só mostram a imagem de prévia com URL absoluta. No deploy, o workflow passa SITE_URL.
 const site = process.env.SITE_URL?.replace(/\/$/, '') ?? ''
@@ -17,7 +17,8 @@ const staticContent = (): Plugin => ({
     html
       .replace('<!--projetos-->', () => projectList('pt'))
       .replace('<!--sobre-->', () => about('pt'))
-      .replace('<!--contato-->', () => contact('pt'))
+      .replace('<!--cenas-->', () => scenes('pt'))
+      .replace('<!--indice-->', () => sceneIndex('pt'))
       .replace(/(property="og:image" content=")\//, `$1${site}/`),
 })
 
